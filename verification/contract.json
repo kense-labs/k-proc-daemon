@@ -1,0 +1,8 @@
+{
+  "scope": "守护进程生命周期状态机(stopped/starting/running/stopping/failed)，仅允许从 stopped 或 failed 启动并递增代次。",
+  "domain": "枚举 5 种初始状态与 PID 0/42 调用 start_service，校验合法启动转换、代次递增与非法状态零污染。",
+  "mutant": [
+    "if d.state != 0 && d.state != 4",
+    "if d.state != 0"
+  ]
+}
