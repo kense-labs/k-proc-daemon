@@ -1,6 +1,6 @@
 namespace proc_daemon;
 import std;
-import .internal.core;
+import .internal.proc_daemon_core;
 
 struct Daemon {
     // 0=stopped, 1=starting, 2=running, 3=stopping, 4=failed
@@ -27,13 +27,13 @@ fn start_service(d: Daemon&, pid: i64) -> i64 {
 }
 
 fn mark_ready(d: Daemon&) -> i64 {
-    if !core::can_mark_ready(d.state) { return 2; }
+    if !proc_daemon_core::can_mark_ready(d.state) { return 2; }
     d.state = 2;
     return 0;
 }
 
 fn stop_service(d: Daemon&) -> i64 {
-    if !core::can_stop(d.state) { return 2; }
+    if !proc_daemon_core::can_stop(d.state) { return 2; }
     d.state = 0;
     d.pid = 0;
     return 0;
