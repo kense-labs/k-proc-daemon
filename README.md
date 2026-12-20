@@ -1,6 +1,6 @@
 # k-proc-daemon
 
-K0138 · 守护进程生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0138 · 守护进程生命周期 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 守护进程生命周期状态机(stopped/starting/running/stopping/failed)，仅允许从 stopped 或 failed 启动并递增代次。
 
@@ -11,7 +11,7 @@ K0138 · 守护进程生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE)
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_daemon;`：
 
 ```sh
-k add kense-labs/k-proc-daemon --version "^0.1.0"
+k add kense-labs/k-proc-daemon --version "^0.1.1"
 k lock
 k audit
 ```
