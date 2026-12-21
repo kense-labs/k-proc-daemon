@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `a79f040f9a853c7e65f588b6d3a3d049ebaabb84`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a6e576e1b371b9f85fe0deab1c09b233fb3765d9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为守护进程生命周期状态机(stopped/starting/running/stopping/failed)，仅允许从 stopped 或 failed 启动并递增代次。
 - [独立判据及枚举](model.k) 生成 15 个观察值，期望为真的有 2 个，为假的有 13 个。
 - 输入边界为枚举 5 种初始状态与 PID 0/42 调用 start_service，校验合法启动转换、代次递增与非法状态零污染。
