@@ -9,13 +9,13 @@ struct Daemon {
     epoch: i64 = 0,
 }
 
-fn daemon_diagnostic(rc: i64) -> const u8[:] {
+inline fn daemon_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid pid"; }
     return "invalid daemon lifecycle transition";
 }
 
-fn start_service(d: Daemon&, pid: i64) -> i64 {
+inline fn start_service(d: Daemon&, pid: i64) -> i64 {
     if pid <= 0 { return 1; }
     if d.state != 0 && d.state != 4 {
         return 2;
@@ -26,20 +26,20 @@ fn start_service(d: Daemon&, pid: i64) -> i64 {
     return 0;
 }
 
-fn mark_ready(d: Daemon&) -> i64 {
+inline fn mark_ready(d: Daemon&) -> i64 {
     if !proc_daemon_core::can_mark_ready(d.state) { return 2; }
     d.state = 2;
     return 0;
 }
 
-fn stop_service(d: Daemon&) -> i64 {
+inline fn stop_service(d: Daemon&) -> i64 {
     if !proc_daemon_core::can_stop(d.state) { return 2; }
     d.state = 0;
     d.pid = 0;
     return 0;
 }
 
-fn fail_service(d: Daemon&) {
+inline fn fail_service(d: Daemon&) {
     d.state = 4;
     d.pid = 0;
 }
