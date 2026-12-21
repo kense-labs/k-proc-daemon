@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-daemon` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `begin_stop`, `is_running`, `is_stopped`, `is_active`, and `state_name` to complete the `proc_daemon` API.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

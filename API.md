@@ -3,8 +3,16 @@
 建议导入名为 `proc_daemon`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-start_service(input, options) -> Result
-daemon_diagnostic(error) -> Diagnostic
+start_service(d: Daemon&, pid: i64) -> i64
+mark_ready(d: Daemon&) -> i64
+begin_stop(d: Daemon&) -> i64
+stop_service(d: Daemon&) -> i64
+fail_service(d: Daemon&)
+is_running(d: Daemon&) -> bool
+is_stopped(d: Daemon&) -> bool
+is_active(d: Daemon&) -> bool
+state_name(state: i64) -> const u8[:]
+daemon_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

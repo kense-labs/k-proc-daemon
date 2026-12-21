@@ -24,4 +24,11 @@ fn main() {
             k += 1;
         }
     }
+    var d = proc_daemon::Daemon { .. };
+    let r1 = proc_daemon::start_service(d, 77);
+    let r2 = proc_daemon::mark_ready(d);
+    law(k, true, r1 == 0 && r2 == 0 && proc_daemon::is_running(d), proc_daemon::is_active(d) && !proc_daemon::is_stopped(d)); k += 1;
+    let r3 = proc_daemon::begin_stop(d);
+    let r4 = proc_daemon::stop_service(d);
+    law(k, true, r3 == 0 && r4 == 0 && proc_daemon::is_stopped(d), !proc_daemon::is_active(d) && d.pid == 0); k += 1;
 }
