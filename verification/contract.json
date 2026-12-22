@@ -4,5 +4,12 @@
   "mutant": [
     "if d.state != 0 && d.state != 4",
     "if d.state != 0"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 15,
+    "previousSource": "a6e576e1b371b9f85fe0deab1c09b233fb3765d9",
+    "preservedRowsSha256": "080680ddf219b1af99e0ad310a0719c75a80e638a19b11523d34acd9366263d2"
+  }
 }
