@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a6e576e1b371b9f85fe0deab1c09b233fb3765d9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `fcb300bd19e03816835179e3625ed7f44ad546d5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为守护进程生命周期状态机(stopped/starting/running/stopping/failed)，仅允许从 stopped 或 failed 启动并递增代次。
-- [独立判据及枚举](model.k) 生成 15 个观察值，期望为真的有 2 个，为假的有 13 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 4 个，为假的有 13 个。
 - 输入边界为枚举 5 种初始状态与 PID 0/42 调用 start_service，校验合法启动转换、代次递增与非法状态零污染。
-- 契约文件 SHA-256 为 `910a242df05d5860b35061eee2b7be1b100a7b784aabd0816d3e4900efc13d85`。
+- 契约文件 SHA-256 为 `f418e43adfccb81aef03da00d446d9eea0ddad99b921e0d5a59703937f347b0d`。
 
 ## 结果
 
 ```text
-states: 29 generated, 15 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=14 Evaluate=14
+states: 33 generated, 17 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=16 Evaluate=16
 VERDICT: PASS
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
